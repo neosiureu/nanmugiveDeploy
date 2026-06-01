@@ -9,7 +9,7 @@ version = '0.0.1-SNAPSHOT'
 
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
+		languageVersion = JavaLanguageVersion.of(17)
 	}
 }
 
@@ -44,7 +44,7 @@ dependencies {
 	
 	// Spring AOP 
 	// https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-aop
-	implementation 'org.springframework.boot:spring-boot-starter-aop:3.3.5'
+	implementation 'org.springframework.boot:spring-boot-starter-aop'
 	
 	// Jsoup
 	// https://jsoup.org/download

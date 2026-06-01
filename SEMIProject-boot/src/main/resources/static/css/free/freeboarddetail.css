@@ -5,6 +5,10 @@ body {
   color: #333;
 }
 
+
+
+
+
 .free-detail-container {
   max-width: 1000px;
   margin: 50px auto;
@@ -447,4 +451,17 @@ body {
   margin-left: 10px;
   text-decoration: none;
   padding: 8px 16px;
+}
+
+/* 수정창이 박스를 뚫고 나가지 않게 하고 버튼 공간 확보 */
+.edit-area {
+    width: 100%;
+    min-height: 100px;
+    font-size: 16px; 
+    padding: 10px;
+    box-sizing: border-box; /* 패딩 때문에 박스 커지는 것 방지 */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 40px; /* 절대 위치 버튼들과 겹치지 않게 여백 확보 */
+    display: block;
 }

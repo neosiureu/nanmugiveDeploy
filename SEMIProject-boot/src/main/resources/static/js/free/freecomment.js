@@ -233,73 +233,76 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       // 수정 버튼 처리
-    } else if (target.matches(".update")) {
-      e.preventDefault();
+    } 	  // 수정 버튼 처리 (최소 수정 버전)
+	       else if (target.matches(".update")) {
+	        e.preventDefault();
 
-      const actions = target.closest(".comment-actions , .comment-actions1");
-      const commentNo = actions.dataset.commentNo;
-      const contentDiv = actions.parentElement.nextElementSibling;
+	        const actions = target.closest(".comment-actions, .comment-actions1");
+	        const commentNo = actions.dataset.commentNo;
+	        
+	        // 원본 div를 삭제하지 않고 숨기기만 합니다 (스타일 유지 목적)
+	        const contentDiv = actions.parentElement.nextElementSibling;
+	        const originalContent = contentDiv.textContent;
 
-      const commentBox = target.closest(".comment-box");
-      const replyForm = commentBox?.querySelector(".reply-form");
-      if (replyForm) replyForm.style.display = "none";
+	        // 이미 수정 중이면 중복 실행 방지
+	        if(contentDiv.style.display === 'none') return;
 
-      const replyBtn = commentBox?.querySelector(".reply-btn");
-      if (replyBtn) replyBtn.style.display = "none";
+	        const textarea = document.createElement("textarea");
+	        textarea.className = "edit-area"; // 위에서 만든 CSS 적용
+	        textarea.value = originalContent;
 
-      const originalContent = contentDiv.textContent;
+	        contentDiv.style.display = "none"; // 원본 숨김
+	        contentDiv.after(textarea); // 숨긴 div 바로 뒤에 textarea 삽입
 
-      const textarea = document.createElement("textarea");
-      textarea.className = "edit-area";
-      textarea.value = originalContent;
-      contentDiv.replaceWith(textarea);
+	        const saveBtn = document.createElement("a");
+	        saveBtn.href = "#";
+	        saveBtn.textContent = "저장";
+	        saveBtn.className = "save";
+	        saveBtn.style.marginRight = "10px"; // 간격 살짝 추가
 
-      const saveBtn = document.createElement("a");
-      saveBtn.href = "#";
-      saveBtn.textContent = "저장";
-      saveBtn.className = "save";
+	        const cancelBtn = document.createElement("a");
+	        cancelBtn.href = "#";
+	        cancelBtn.textContent = "취소";
+	        cancelBtn.className = "cancel";
 
-      const cancelBtn = document.createElement("a");
-      cancelBtn.href = "#";
-      cancelBtn.textContent = "취소";
-      cancelBtn.className = "cancel";
+	        actions.innerHTML = "";
+	        actions.append(saveBtn, cancelBtn);
 
-      actions.innerHTML = "";
-      actions.append(saveBtn, cancelBtn);
+	        // 취소 시: 복잡하게 생각하지 않고 리스트 다시 불러오기 (기존 방식 유지)
+	        cancelBtn.addEventListener("click", (e) => {
+	          e.preventDefault();
+	          loadFreeComments();
+	        });
 
-      cancelBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        loadFreeComments();
-      });
+	        // 저장 시
+	        saveBtn.addEventListener("click", (e) => {
+	          e.preventDefault();
+	          const newContent = textarea.value.trim();
 
-      saveBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const newContent = textarea.value.trim();
+	          if (newContent.length === 0) {
+	            alert("내용을 입력하세요.");
+	            return;
+	          }
 
-        if (newContent.length === 0) {
-          alert("내용을 입력하세요.");
-          return;
-        }
+	          fetch("/freeComment", {
+	            method: "PUT",
+	            headers: { "Content-Type": "application/json" },
+	            body: JSON.stringify({
+	              commentNo: parseInt(commentNo),
+	              commentContent: newContent,
+	            }),
+	          })
+	            .then((res) => res.text())
+	            .then((result) => {
+	              if (result > 0) {
+	                loadFreeComments();
+	              } else {
+	                alert("댓글 수정 실패");
+	              }
+	            });
+	        });
 
-        fetch("/freeComment", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            commentNo: parseInt(commentNo),
-            commentContent: newContent,
-          }),
-        })
-          .then((res) => res.text())
-          .then((result) => {
-            if (result > 0) {
-              loadFreeComments();
-            } else {
-              alert("댓글 수정 실패");
-            }
-          });
-      });
-
-      // ✅ 대댓글 (답글) 버튼 처리
+      //  대댓글 (답글) 버튼 처리
     } else if (target.matches(".reply-btn")) {
       e.preventDefault();
 

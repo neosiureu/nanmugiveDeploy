@@ -57,7 +57,7 @@ public class ShareBoardEditController {
 		if(loginMember == null) {
 			return "redirect:/member/loginPage";
 		}
-		return "/board/share/shareWrite";
+		return "board/share/shareWrite";
 	}
 
     /** 게시글 작성 

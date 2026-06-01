@@ -62,7 +62,7 @@ public class ShareBoardController {
 	    model.addAttribute("param", paramMap);
 	    System.out.println("searchType: " + paramMap.get("searchType"));
 
-		return "/board/share/shareList";
+		return "board/share/shareList";
 	}
 
 
