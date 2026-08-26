@@ -117,10 +117,10 @@ UPDATE "MESSAGE" SET RECEIVER_MESSAGE_DEL_FL = 'Y' WHERE MESSAGE_NO = #{messageN
 
 
 <update id="deleteMessagePageOut">
-UPDATE "MESSAGE" SET SENDER_MESSAGE_DEL_FL = 'Y' WHERE MESSAGE_NO = #{messageNo} 
+UPDATE "MESSAGE" SET SENDER_MESSAGE_DEL_FL = 'Y' WHERE MESSAGE_NO = #{messageNo}
 </update>
 
-
+ <!-- 나중에 반드시 위 쿼리를 되돌려놓고 나서 재배포할 것 -->
 
 
  <!-- 보낸 메시지의 총 개수를 가져옴 -->

@@ -28,6 +28,9 @@ public class QNABoardServiceImpl implements QNABoardService {
 
 	@Autowired
 	private QNABoardMapper mapper;
+	
+	  /** 본문에서 첫 이미지 src를 추출하는 패턴. Pattern은 불변·스레드 안전하므로 재사용한다. */
+    private static final Pattern IMG_SRC_PATTERN = Pattern.compile("<img[^>]+src=[\"']([^\"']+)[\"']");
 
 	/**
 	 * 보드의 타입만 알아내는 로직으로 페이지네이 전용으로 사용된다.
@@ -54,6 +57,7 @@ public class QNABoardServiceImpl implements QNABoardService {
 
 		// 1. 지정된 게시판 (boardCode)에서 삭제되지 않은 게시글 수를 조회 (pagination에 쓰기 위함이다.)
 
+		
 		int listCount = mapper.getQNAListCount(boardCode);
 		// 몇 번 게시판에 있는 게시글의 총 개수
 
@@ -107,7 +111,7 @@ public class QNABoardServiceImpl implements QNABoardService {
 			if (content != null) {
 				// 글 내용에서 img 태그의 src 속성 값을 추출하는 정규식을 Patter에 정의
 				// 그 정규식으로 matcher 객체 생성
-				Matcher matcher = Pattern.compile("<img[^>]+src=[\"']([^\"']+)[\"']").matcher(content);
+				Matcher matcher = IMG_SRC_PATTERN.matcher(content);
 				// matcher에서 패턴에 정의 된 정규식에 맞는 첫번째 문자열을 찾음
 				if (matcher.find()) {
 					String thumb = matcher.group(1);

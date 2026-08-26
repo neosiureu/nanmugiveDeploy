@@ -24,11 +24,15 @@ public class ShareBoardServiceImpl implements ShareBoardService {
 
     private final ShareBoardMapper mapper;
     
+    /** 본문에서 첫 이미지 src를 추출하는 패턴. Pattern은 불변·스레드 안전하므로 재사용한다. */
+    private static final Pattern IMG_SRC_PATTERN =
+            Pattern.compile("<img[^>]+src=[\"']([^\"']+)[\"']");
+    
     private void extractThumbnail(List<ShareBoard> boardList) {
         for (ShareBoard board : boardList) {
             String content = board.getBoardContent();
             if (content != null) {
-                Matcher matcher = Pattern.compile("<img[^>]+src=[\"']([^\"']+)[\"']").matcher(content);
+            	Matcher matcher = IMG_SRC_PATTERN.matcher(content);
                 if (matcher.find()) {
                     board.setThumbnail(matcher.group(1));
                 }
